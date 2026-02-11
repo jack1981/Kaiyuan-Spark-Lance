@@ -7,6 +7,9 @@ MINIO_NODE_ENDPOINT ?= host.docker.internal:30900
 RAY_ADDRESS ?= ray://raycluster-kaiyuan-head-svc:10001
 KUBERAY_OPERATOR_MANIFEST ?= https://raw.githubusercontent.com/ray-project/kuberay/v1.4.2/ray-operator/config/default/kuberay-operator.yaml
 
+export DOCKER_BUILDKIT ?= 1
+export COMPOSE_DOCKER_CLI_BUILD ?= 1
+
 .PHONY: build run run-examples up down logs shell prepare-sample prepare-sample-hf prepare-example prepare-examples clean \
 	k8s-up k8s-prepare k8s-run k8s-run-examples k8s-logs k8s-down k8s-ui k8s-history k8s-dashboard-port-forward k8s-history-port-forward
 
